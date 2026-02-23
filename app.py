@@ -19,10 +19,10 @@ st.caption("แชทบอทวิเคราะห์ข่าวการ�
 #โหลดโมเดลและการเชื่อมต่อ
 @st.cache_resource
 def init_connections():
-    groq_client = Groq(api_key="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")
-    qdrant = QdrantClient(url="http://localhost:6333")
+    groq_client = Groq(api_key="YOUR_GROQ_API")
+    qdrant = QdrantClient(url="http://localhost:")
     model = SentenceTransformer('all-MiniLM-L6-v2')
-    neo4j_driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "password123"))
+    neo4j_driver = GraphDatabase.driver("bolt://localhost:", auth=("", "YOUR_NEO4J_PASSWORD"))
     return groq_client, qdrant, model, neo4j_driver
 
 groq_client, qdrant, model, neo4j_driver = init_connections()
