@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # 1. Graph Database: Neo4j
+  neo4j:
+    image: neo4j:5.15.0
+    container_name: financial_graph_db
+    ports:
+      - "7474:7474"   # Port สำหรับเปิดดู UI กราฟสวยๆ ผ่าน Browser
+      - "7687:7687"   # Port สำหรับให้ Python (FastAPI/Ingestion) ต่อเข้ามาคุยด้วย
+    environment:
+      - NEO4J_AUTH=neo4j/password123   # กำหนด Username/Password เบื้องต้น
+      - NEO4J_PLUGINS=["apoc"]         # ติดตั้ง Plugin APOC ที่จำเป็นสำหรับการทำ Data Science บนกราฟ
+    volumes:
+      - ./data/neo4j_data:/data        # Mount volume เพื่อไม่ให้ข้อมูลหายตอนปิด Container
+
+  # 2. Vector Database: Qdrant
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: financial_vector_db
+    ports:
+      - "6333:6333"   # REST API Port
+      - "6334:6334"   # gRPC Port สำหรับการคุยแบบความเร็วสูง
+    volumes:
+      - ./data/qdrant_data:/qdrant/storage
